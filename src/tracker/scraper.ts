@@ -27,13 +27,15 @@ const getDecodoAuth = (): string => {
   return `Basic ${token}`
 }
 
+const domain = process.env.AMAZON_STORE ?? "com"
+
 export const scrapeProduct = async (asin: string): Promise<ProductSnapshot> => {
   const response = await fetch("https://scraper-api.decodo.com/v2/scrape", {
     method: "POST",
     body: JSON.stringify({
       "target": "amazon_product",
       "query": asin,
-      "domain": "es",
+      "domain": domain,
       "parse": true
     }),
     headers: {

@@ -8,6 +8,7 @@ const asins = (process.env.AMAZON_ASINS ?? "").split(",").map((s) => s.trim()).f
 const store = process.env.AMAZON_STORE ?? "es"
 const domain = `www.amazon.${store}`
 
+
 async function scrape(asin: string) {
   const url = `https://${domain}/dp/${asin}`
   console.log(`\n→ ${url}`)
